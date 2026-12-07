@@ -1,4 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// Fades its content in once it scrolls into view.
+export function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return setShown(true);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <Tag ref={ref} className={`reveal ${shown ? "is-visible" : ""} ${className}`} {...rest}>
+      {children}
+    </Tag>
+  );
+}
 import { Link } from "react-router-dom";
 
 // Sets the document title per page (good enough without a head-manager library).

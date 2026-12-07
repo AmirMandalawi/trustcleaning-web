@@ -5,7 +5,14 @@ export const business = {
   phone: "FILL HERE",
   phoneDisplay: "FILL HERE",
   area: "Wellington, New Zealand",
-  clients: ["Taylor Property", "Wolfbrook", "Harcourts"],
+  clients: ["Taylor Property Plus", "Wolfbrook", "Harcourts"],
+  founded: 2023,
+  homesCleaned: "500+",
+  // Link to your Google Business reviews (Google Maps > your listing > Share).
+  googleReviewsUrl: "FILL HERE",
+  // Shown until the live Google rating is set up (see .env.example), or if it fails.
+  // Use your real numbers from Google, e.g. { rating: 4.9, count: 37 }. Leave null to hide the score.
+  googleRating: { rating: null, count: null },
 };
 
 export const nav = [
@@ -16,9 +23,22 @@ export const nav = [
 ];
 
 export const trustBadges = [
-  "✅ Same team every visit",
-  "🧾 Upfront quotes",
-  "🔑 Same-day turnovers available",
+  { title: "Same team", text: "every visit, not a stranger" },
+  { title: "Clear quotes", text: "upfront, before we start" },
+  { title: "Same-day", text: "turnover availability" },
+];
+
+export const audiences = [
+  {
+    to: "/homeowners",
+    eyebrow: "For your home",
+    title: "I'm a homeowner",
+  },
+  {
+    to: "/property-managers",
+    eyebrow: "For your portfolio",
+    title: "I'm a property manager",
+  },
 ];
 
 export const homeownerBenefits = [
@@ -52,12 +72,49 @@ export const steps = [
   { title: "Delivered", text: "Your regular team cleans. You enjoy the result." },
 ];
 
+// Home page SEO section. Written around the phrases people search for
+// ("cleaners Wellington", "end of tenancy cleaning Wellington", etc.).
+// Keep it natural: stuffing keywords hurts rankings rather than helping.
+export const seo = {
+  heading: "Professional cleaners in Wellington",
+  intro: [
+    "Trust Cleaning is a Wellington cleaning company looking after homes, rental properties and holiday lets across the region. Whether you need a regular house cleaner, a one-off deep clean or a fast end-of-tenancy turnover, you get the same reliable team, a clear quote upfront and a clean done properly the first time.",
+    "We work with homeowners who want their weekends back and with property managers who need cleans that pass inspection, so every job is booked, confirmed and delivered without the back and forth.",
+  ],
+  services: [
+    {
+      title: "House cleaning in Wellington",
+      text: "Regular weekly, fortnightly or monthly home cleaning by the same cleaners each visit: kitchens, bathrooms, floors, dusting and the details that make a house feel looked after.",
+    },
+    {
+      title: "Deep cleaning",
+      text: "A top-to-bottom deep clean for homes that need a reset: inside appliances, skirting boards, cupboards, fixtures and built-up grime in kitchens and bathrooms.",
+    },
+    {
+      title: "End-of-tenancy and bond cleaning",
+      text: "Move-out and bond-back cleans done to a property inspection standard, so tenants get their bond back and landlords get a property ready for the next tenancy.",
+    },
+    {
+      title: "Airbnb and holiday rental cleaning",
+      text: "Short-term rental turnovers and changeovers between guests, with same-day availability to keep your Airbnb or holiday home ready to book.",
+    },
+    {
+      title: "Property management cleaning",
+      text: "Scheduled portfolio cleaning, move-in and move-out turnovers and inspection-ready cleans for Wellington property managers, with one point of contact for every property.",
+    },
+    {
+      title: "Common-area cleaning contracts",
+      text: "Ongoing cleaning contracts for shared spaces in apartment buildings and multi-unit properties: entrances, stairwells, hallways and shared facilities kept consistently clean.",
+    },
+  ],
+};
+
 // Replace with the real testimonials from the current site.
 export const testimonials = [
-  { quote: "Paste testimonial text here.", who: "James, property manager" },
-  { quote: "Paste testimonial text here.", who: "Jontey, homeowner" },
-  { quote: "Paste testimonial text here.", who: "Adriana, homeowner" },
-  { quote: "Paste testimonial text here.", who: "Jeannie, homeowner" },
+  { quote: "Booked in a turnover clean and she just showed up and got it done — no back and forth, no chasing. Made the whole thing easy.", name: "James", role: "Property manager" },
+  { quote: "The place looked absolutely amazing when we walked in — thank you! We'll definitely be sending more work your way.", name: "Jontey", role: "Homeowner" },
+  { quote: "There's nothing better than coming home to a beautifully clean house. Thank you so much!", name: "Adriana", role: "Homeowner" },
+  { quote: "Thanks again for another great cleaning job — always reliable, always thorough.", name: "Jeannie", role: "Homeowner" },
 ];
 
 // Replace the answers with the real wording.
