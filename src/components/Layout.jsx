@@ -1,27 +1,38 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { business, nav } from "../data/content.js";
+import ServicesMenu from "./ServicesMenu.jsx";
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  // Scroll to top on route change.
+  // On route change scroll to the #section in the link (e.g. /#about), otherwise to the top.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>
       <header className="site-header">
         <div className="wrap nav">
           <Link className="logo" to="/">
+            <img src="/logo-mark.png" alt="" width="44" height="44" />
             {business.name}
           </Link>
-          {nav.map((item) => (
-            <NavLink key={item.to} to={item.to} className="nav-link">
-              {item.label}
-            </NavLink>
-          ))}
+          {nav.map((item, i) => [
+            i === 1 && <ServicesMenu key="services-menu" />,
+            item.to.includes("#") ? (
+              <Link key={item.to} to={item.to} className="nav-link">
+                {item.label}
+              </Link>
+            ) : (
+              <NavLink key={item.to} to={item.to} className="nav-link">
+                {item.label}
+              </NavLink>
+            ),
+          ])}
           <a className="nav-link phone" href={`tel:${business.phone}`}>
             {business.phoneDisplay}
           </a>
@@ -38,7 +49,10 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div>
-            <strong>{business.name}</strong>
+            <div className="footer-brand">
+              <img src="/logo-mark.png" alt="" width="40" height="40" />
+              <strong>{business.name}</strong>
+            </div>
             <br />
             {business.area}
           </div>

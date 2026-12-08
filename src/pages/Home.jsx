@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { business, trustBadges, audiences, testimonials, seo } from "../data/content.js";
 import { usePageTitle, QuoteCta, Reveal } from "../components/Ui.jsx";
 import GoogleRating from "../components/GoogleRating.jsx";
+import AboutSection from "../components/AboutSection.jsx";
 
 export default function Home() {
   usePageTitle("");
@@ -12,14 +13,22 @@ export default function Home() {
           <h1>Cleaning you don't have to think about.</h1>
           
           <div className="audiences">
-            {audiences.map((a) => (
-              <Link key={a.to} to={a.to} className={a.dark ? "audience dark" : "audience"}>
-                <span className="eyebrow">{a.eyebrow}</span>
-                <h3>{a.title}</h3>
-                {a.text && <p>{a.text}</p>}
-                <span className="go">{a.link}</span>
-              </Link>
-            ))}
+            {audiences.map((a) => {
+              const inner = (
+                <>
+                  <span className="eyebrow">{a.eyebrow}</span>
+                  <h3>{a.title}</h3>
+                  {a.text && <p>{a.text}</p>}
+                  {a.link && <span className="go">{a.link}</span>}
+                </>
+              );
+              const cls = a.dark ? "audience dark" : "audience";
+              return a.href ? (
+                <a key={a.title} href={a.href} className={cls}>{inner}</a>
+              ) : (
+                <Link key={a.title} to={a.to} className={cls}>{inner}</Link>
+              );
+            })}
           </div>
         </div>
 
@@ -55,24 +64,25 @@ export default function Home() {
         </div>
       </div>
 
-      <Reveal as="section" className="seo-section" aria-labelledby="seo-heading">
-        <div className="wrap">
-          
+      <Reveal as="section" id="services" className="seo-section" aria-labelledby="seo-heading">
+        <div className="bleed">
           <h2 id="seo-heading" className="seo-heading">{seo.heading}</h2>
           <span className="section-eyebrow">What we do</span>
           <div className="seo-list">
             {seo.services.map((s) => (
-              <article className="seo-item" key={s.title} tabIndex={0}>
-                <h3>{s.title}</h3>
+              <Link className="seo-item" key={s.slug} to={`/services/${s.slug}`}>
+                <h3>{s.title} <span className="seo-go" aria-hidden="true">→</span></h3>
                 <p>{s.text}</p>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
       </Reveal>
 
+      <AboutSection />
+
       <section className="testimonials">
-        <div className="wrap">
+        <div className="bleed">
           <span className="section-eyebrow">What clients say</span>
           <h2>From people who've actually used us.</h2>
         </div>
