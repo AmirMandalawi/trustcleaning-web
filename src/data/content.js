@@ -10,9 +10,8 @@ export const business = {
   homesCleaned: "500+",
   // Link to your Google Business reviews (Google Maps > your listing > Share).
   googleReviewsUrl: "https://maps.app.goo.gl/Ms11vvHBmXctmPLF7",
-  // Shown until the live Google rating is set up (see .env.example), or if it fails.
-  // Use your real numbers from Google, e.g. { rating: 4.9, count: 37 }. Leave null to hide the score.
-  googleRating: { rating: null, count: null },
+  // Your score on Google. Update by hand when it changes (checked 9 December 2026).
+  googleRating: { rating: 5.0, count: 6 },
 };
 
 export const nav = [
@@ -26,7 +25,7 @@ export const nav = [
 // About us section on the home page (below "Professional Cleaners in Wellington").
 // Edit freely: this is a starting draft built from the facts above.
 export const about = {
-  title: "About Us",
+  title: "About us",
   subtitle: "Wellington Cleaners",
   meta: ["Est. 2023 — Wellington", "500+ homes cleaned"],
   tagline: "Done properly, the first time.",
@@ -234,6 +233,37 @@ export const seo = {
   ],
 };
 
+// 5-star Google reviews, copied from the Google listing on 9 December 2026.
+// To add one: copy the name, text and month from Google (put \n\n between paragraphs), and save the reviewer's photo in
+// public/reviews/ (leave photo: null to show their initials instead).
+export const googleReviews = [
+  {
+    name: "Abdallah Khaled",
+    photo: "/reviews/abdallah-khaled.png",
+    date: "November 2026",
+    text: "The team at Trust Clean have been amazing help clean and maintain our home. Highly recommend to anyone looking for a professional cleaning crew",
+  },
+  {
+    name: "Amir Raza",
+    photo: "/reviews/amir-raza.png",
+    date: "November 2026",
+    text: "These guys are true professionals! Excellent quality of work, very clean and tidy, and such friendly, respectful behaviour. They did an amazing job, and I couldn’t be happier with the service. Highly recommended!",
+  },
+  {
+    name: "Sam Shea",
+    photo: "/reviews/sam-shea.png",
+    date: "November 2026",
+    text: "Good communication punctual gets the job done",
+  },
+  {
+    name: "Hassan Faili",
+    photo: "/reviews/hassan-faili.png",
+    date: "October 2026",
+    text: "I honestly can’t believe the transformation! Trust Cleaning did an absolutely amazing job — the results were beyond my expectations and truly felt like a miracle.\n\nThey were professional, reliable, incredibly thorough, and paid attention to every little detail. You can immediately see the difference in the quality of their work.",
+  },
+];
+
+// Testimonials from clients, shown in a small section under the Google reviews.
 // Replace with the real testimonials from the current site.
 export const testimonials = [
   { quote: "Booked in a turnover clean and she just showed up and got it done — no back and forth, no chasing. Made the whole thing easy.", name: "James", role: "Property manager" },

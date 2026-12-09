@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { business, trustBadges, audiences, testimonials, seo } from "../data/content.js";
-import { usePageTitle, QuoteCta, Reveal } from "../components/Ui.jsx";
+import { business, trustBadges, audiences, seo } from "../data/content.js";
+import { usePageTitle, Reveal } from "../components/Ui.jsx";
 import GoogleRating from "../components/GoogleRating.jsx";
 import AboutSection from "../components/AboutSection.jsx";
+import Testimonials from "../components/Testimonials.jsx";
+import GetInTouch from "../components/GetInTouch.jsx";
+import ServicesList from "../components/ServicesList.jsx";
 
 export default function Home() {
   usePageTitle("");
@@ -10,8 +13,8 @@ export default function Home() {
     <>
       <div className="hero">
         <div className="wrap">
-          <h1>Cleaning you don't have to think about.</h1>
-          
+          <h1 className="hero-brand">Trust Cleaning</h1>
+          <h1>Cleaning you don't have to worry about.</h1>
           <div className="audiences">
             {audiences.map((a) => {
               const inner = (
@@ -68,41 +71,15 @@ export default function Home() {
         <div className="bleed">
           <h2 id="seo-heading" className="seo-heading">{seo.heading}</h2>
           <span className="section-eyebrow">What we do</span>
-          <div className="seo-list">
-            {seo.services.map((s) => (
-              <Link className="seo-item" key={s.slug} to={`/services/${s.slug}`}>
-                <h3>{s.title} <span className="seo-go" aria-hidden="true">→</span></h3>
-                <p>{s.text}</p>
-              </Link>
-            ))}
-          </div>
+          <ServicesList />
         </div>
       </Reveal>
 
       <AboutSection />
 
-      <section className="testimonials">
-        <div className="bleed">
-          <span className="section-eyebrow">What clients say</span>
-          <h2>From people who've actually used us.</h2>
-        </div>
-        <div className="marquee">
-          <div className="marquee-track">
-            {/* List is rendered twice so the scroll loops seamlessly */}
-            {[...testimonials, ...testimonials].map((t, i) => (
-              <figure className="t-card" key={i} aria-hidden={i >= testimonials.length || undefined}>
-                <blockquote>"{t.quote}"</blockquote>
-                <figcaption>
-                  <strong>{t.name}</strong>
-                  <span>{t.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Testimonials />
 
-      <QuoteCta />
+      <GetInTouch />
     </>
   );
 }

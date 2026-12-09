@@ -53,8 +53,7 @@ export default function Layout() {
               <img src="/logo-mark.png" alt="" width="40" height="40" />
               <strong>{business.name}</strong>
             </div>
-            <br />
-            {business.area}
+            <p className="footer-area">{business.area}</p>
           </div>
           <div>
             {nav.map((item) => (
