@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { business, nav } from "../data/content.js";
+import { business, footerNav } from "../data/content.js";
 import ServicesMenu from "./ServicesMenu.jsx";
+import AboutMenu from "./AboutMenu.jsx";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -16,23 +17,16 @@ export default function Layout() {
   return (
     <>
       <header className="site-header">
-        <div className="wrap nav">
+        <div className="nav">
           <Link className="logo" to="/">
             <img src="/logo-mark.png" alt="" width="44" height="44" />
             {business.name}
           </Link>
-          {nav.map((item, i) => [
-            i === 1 && <ServicesMenu key="services-menu" />,
-            item.to.includes("#") ? (
-              <Link key={item.to} to={item.to} className="nav-link">
-                {item.label}
-              </Link>
-            ) : (
-              <NavLink key={item.to} to={item.to} className="nav-link">
-                {item.label}
-              </NavLink>
-            ),
-          ])}
+          <AboutMenu />
+          <ServicesMenu />
+          <NavLink to="/services/property-management" className="nav-link">
+            Property management
+          </NavLink>
           <a className="nav-link phone" href={`tel:${business.phone}`}>
             {business.phoneDisplay}
           </a>
@@ -47,7 +41,7 @@ export default function Layout() {
       </main>
 
       <footer className="site-footer">
-        <div className="wrap footer-grid">
+        <div className="bleed footer-grid">
           <div>
             <div className="footer-brand">
               <img src="/logo-mark.png" alt="" width="40" height="40" />
@@ -56,12 +50,11 @@ export default function Layout() {
             <p className="footer-area">{business.area}</p>
           </div>
           <div>
-            {nav.map((item) => (
+            {footerNav.map((item) => (
               <Link key={item.to} to={item.to}>
                 {item.label}
               </Link>
             ))}
-            <Link to="/contact">Contact</Link>
           </div>
           <div>
             <a href={`tel:${business.phone}`}>{business.phone}</a>

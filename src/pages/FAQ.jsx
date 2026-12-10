@@ -5,7 +5,7 @@ export default function FAQ() {
   usePageTitle("FAQ");
   return (
     <>
-      <PageHeader title="Frequently asked questions" />
+      <PageHeader title="Frequently asked questions - Wellington Cleaners" />
       <section>
         <div className="wrap narrow">
           {faqs.map((f) => (

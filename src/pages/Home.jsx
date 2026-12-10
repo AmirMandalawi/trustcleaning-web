@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
-import { business, trustBadges, audiences, seo } from "../data/content.js";
+import { business, audiences, seo } from "../data/content.js";
 import { usePageTitle, Reveal } from "../components/Ui.jsx";
-import GoogleRating from "../components/GoogleRating.jsx";
 import AboutSection from "../components/AboutSection.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import GetInTouch from "../components/GetInTouch.jsx";
+import HeroBrand from "../components/HeroBrand.jsx";
+import Partners from "../components/Partners.jsx";
+import HeroStats from "../components/HeroStats.jsx";
+import HomeFaq from "../components/HomeFaq.jsx";
 import ServicesList from "../components/ServicesList.jsx";
 
 export default function Home() {
@@ -13,7 +16,7 @@ export default function Home() {
     <>
       <div className="hero">
         <div className="wrap">
-          <h1 className="hero-brand">Trust Cleaning</h1>
+          <HeroBrand />
           <h1>Cleaning you don't have to worry about.</h1>
           <div className="audiences">
             {audiences.map((a) => {
@@ -36,33 +39,8 @@ export default function Home() {
         </div>
 
         <div className="hero-footer">
-          <div className="wrap hero-facts">
-            <div className="hero-fact">
-              <strong>Since {business.founded}</strong>
-              <span>cleaning Wellington homes</span>
-            </div>
-            <GoogleRating />
-            <div className="hero-fact">
-              <strong>{business.homesCleaned}</strong>
-              <span>homes cleaned</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="trust-strip">
-        <div className="wrap trust-row">
-          <div className="stats">
-            {trustBadges.map((b) => (
-              <div className="stat" key={b.title}>
-                <strong>{b.title}</strong>
-                <span>{b.text}</span>
-              </div>
-            ))}
-          </div>
-          <div className="clients">
-            <span className="clients-label">Trusted by</span>
-            {business.clients.map((c) => <span className="chip" key={c}>{c}</span>)}
+          <div className="wrap">
+            <HeroStats />
           </div>
         </div>
       </div>
@@ -75,11 +53,15 @@ export default function Home() {
         </div>
       </Reveal>
 
+      <Partners />
+
       <AboutSection />
 
       <Testimonials />
 
       <GetInTouch />
+
+      <HomeFaq />
     </>
   );
 }

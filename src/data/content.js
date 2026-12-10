@@ -2,8 +2,7 @@
 
 export const business = {
   name: "Trust Cleaning",
-  phone: "FILL HERE",
-  phoneDisplay: "FILL HERE",
+  phone: "020 418 04987",
   area: "Wellington, New Zealand",
   clients: ["Taylor Property Plus", "Wolfbrook", "Harcourts"],
   founded: 2023,
@@ -11,15 +10,24 @@ export const business = {
   // Link to your Google Business reviews (Google Maps > your listing > Share).
   googleReviewsUrl: "https://maps.app.goo.gl/Ms11vvHBmXctmPLF7",
   // Your score on Google. Update by hand when it changes (checked 9 December 2026).
-  googleRating: { rating: 5.0, count: 6 },
+  googleRating: { rating: 5.0, count: 8 },
 };
 
-export const nav = [
+// Header "About us" dropdown. ("Our services" is built from seo.services below.)
+export const aboutMenu = [
   { to: "/#about", label: "About us" },
+  { to: "/how-it-works", label: "Our process" },
+];
+
+// Footer links.
+export const footerNav = [
+  { to: "/#about", label: "About us" },
+  { to: "/services", label: "Our services" },
+  { to: "/how-it-works", label: "Our process" },
   { to: "/homeowners", label: "Homeowners" },
-  { to: "/property-managers", label: "Property Managers" },
-  { to: "/how-it-works", label: "How it works" },
-  { to: "/faq", label: "FAQ" },
+  { to: "/property-managers", label: "Property managers" },
+  { to: "/#faq", label: "FAQ" },
+  { to: "/contact", label: "Contact" },
 ];
 
 // About us section on the home page (below "Professional Cleaners in Wellington").
@@ -263,6 +271,14 @@ export const googleReviews = [
   },
 ];
 
+// Partner companies shown in the "Our partners" section on the home page.
+// Logos live in public/partners/.
+export const partners = [
+  { name: "Taylor Property Plus", logo: "/partners/taylor-property-plus.jpg", url: "https://property-plus.co.nz/" },
+  { name: "Wolfbrook", logo: "/partners/wolfbrook.svg", url: "https://www.wolfbrook.co.nz/" },
+  { name: "Harcourts", logo: "/partners/harcourts.svg", url: "https://www.harcourts.co.nz/" },
+];
+
 // Testimonials from clients, shown in a small section under the Google reviews.
 // Replace with the real testimonials from the current site.
 export const testimonials = [
@@ -272,11 +288,11 @@ export const testimonials = [
   { quote: "Thanks again for another great cleaning job — always reliable, always thorough.", name: "Jeannie", role: "Homeowner" },
 ];
 
-// Replace the answers with the real wording.
+//faqs section on the home page, under "Frequently asked questions".
 export const faqs = [
-  { q: "What if something isn't right after a clean?", a: "Your answer on re-cleans." },
-  { q: "How fast can you turn a property around?", a: "Your answer on turnaround times." },
-  { q: "Will I get the same cleaner each time?", a: "Your answer on cleaner continuity." },
-  { q: "Can you handle a large portfolio?", a: "Your answer on capacity." },
-  { q: "Where do you work?", a: "Wellington. Add suburbs here." },
+  { q: "What if something isn't right after a clean?", a: "Let us know within 24 hours and we'll come back and re-clean the affected areas at no extra cost. Just send us a photo or a quick note, and we'll book a time that suits you, usually within a business day." },
+  { q: "How fast can you turn a property around?", a: "For most properties, a standard turnaround clean is done within a day or two, between check-out and check-in. Larger homes or end-of-tenancy cleans may take a full day. If you need us urgently, get in touch and we'll do our best to fit you in, often with 24 hours notice." },
+  { q: "Will I get the same cleaner each time?", a: "Yes, wherever we can. We assign a regular cleaner or small team to each client so they get to know your property and how you like it done. If your usual cleaner is away, a trained team member steps in using the same checklist, so the standard stays the same." },
+  { q: "Can you handle a large portfolio?", a: "Yes. We work with property managers, Airbnb hosts and landlords who manage multiple properties. You'll get one point of contact, consistent checklists across every property, and simple scheduling, so you're not chasing multiple cleaners." },
+  { q: "What areas in Wellington do you cover?", a: "We cover Wellington city and surrounding suburbs and wider region. Outside these areas? Get in touch and we'll let you know if we can help." },
 ];
