@@ -100,11 +100,40 @@ export const managerServices = [
   "Move-in / move-out and end-of-tenancy turnovers",
 ];
 
-export const steps = [
-  { title: "Request", text: "Tell us about your place and what you need." },
-  { title: "Schedule", text: "We confirm your booking and send reminders." },
-  { title: "Delivered", text: "Your regular team cleans. You enjoy the result." },
+// "Our process" page (/how-it-works): the four steps, shown as a chart and then described in full.
+export const processSteps = [
+  {
+    title: "Get in touch",
+    short: "Call, message or fill in the quick form",
+    text: "Give us a call, send a message or fill in the quick form below. Tell us a little about your place and we'll get back to you within a few hours. No pressure and no obligation.",
+    icon: "phone",
+  },
+  {
+    title: "Tell us what you need",
+    short: "Explain your needs and choose your services",
+    text: "Walk us through the job: a regular home clean, a one-off deep clean, an end-of-tenancy clean or something else. We'll help you choose the right service and note anything you'd like extra attention on.",
+    icon: "chat",
+  },
+  {
+    title: "Photos or inspection",
+    short: "Send us photos, or we come and take a look",
+    text: "Snap a few photos of the rooms and send them through. It's the quickest way to a price. Rather we see it in person? We'll arrange a time that suits you to come round and take a look.",
+    icon: "camera",
+    options: ["Send photos", "We inspect"],
+  },
+  {
+    title: "Get your quote and book",
+    short: "A clear price, then pick your date",
+    text: "You'll get a clear, upfront quote with no surprises. Happy with it? Choose a date that suits you and we'll lock it in, with a reminder before we arrive.",
+    icon: "calendar",
+  },
 ];
+
+// Work guarantee, shown on the "Our process" page.
+export const guarantee = {
+  title: "Our 24-hour work guarantee",
+  text: "If you're not happy with how a spot was cleaned, get in touch within 24 hours and we'll come back and get it done, free of charge.",
+};
 
 // Home page SEO section. Written around the phrases people search for
 // ("cleaners Wellington", "end of tenancy cleaning Wellington", etc.).
@@ -269,6 +298,21 @@ export const googleReviews = [
     date: "October 2026",
     text: "I honestly can’t believe the transformation! Trust Cleaning did an absolutely amazing job — the results were beyond my expectations and truly felt like a miracle.\n\nThey were professional, reliable, incredibly thorough, and paid attention to every little detail. You can immediately see the difference in the quality of their work.",
   },
+];
+
+// "Our work" section on the home page. Put the photos in public/work/ and set the paths,
+// e.g. "/work/kitchen-before.jpg". Leave a photo as null to show an empty slot.
+// workCompare: the one before/after pair, shown large with a slider.
+export const workCompare = { title: "Oven deep clean", place: null, before: "/work/oven-deep-clean-before.jpg", after: "/work/oven-deep-clean-after.jpg",
+  // The two oven photos were taken from different distances: zoom the after photo so the oven lines up.
+  afterAlign: { scale: 1.2, origin: "56% 87%" },
+};
+// workGallery: finished jobs (after photos). Add or remove lines freely.
+export const workGallery = [
+  { src: "/work/end-of-tenancy-bathroom.jpg", caption: "End-of-tenancy bathroom" },
+  { src: "/work/end-of-tenancy-lounge.jpg", caption: "End-of-tenancy lounge" },
+  { src: "/work/shower-deep-clean.jpg", caption: "Shower deep clean" },
+  { src: "/work/weekly-cleaning.jpg", caption: "Weekly cleaning" },
 ];
 
 // Partner companies shown in the "Our partners" section on the home page.

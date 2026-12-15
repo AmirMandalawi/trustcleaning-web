@@ -17,7 +17,7 @@ export default function GetInTouch() {
             {hasPhone && (
               <li>
                 <span>Call</span>
-                <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
+                <a href={`tel:${business.phone}`}>{business.phoneDisplay || business.phone}</a>
               </li>
             )}
             <li>

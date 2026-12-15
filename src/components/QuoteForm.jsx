@@ -101,7 +101,7 @@ export default function QuoteForm({ submitLabel = "Request a quote" }) {
         <p className="notice err" role="alert">
           Something went wrong sending your enquiry.{" "}
           {hasPhone ? (
-            <>Please call us on <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>.</>
+            <>Please call us on <a href={`tel:${business.phone}`}>{business.phoneDisplay || business.phone}</a>.</>
           ) : (
             "Please try again in a moment."
           )}

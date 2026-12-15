@@ -8,7 +8,9 @@ import HeroBrand from "../components/HeroBrand.jsx";
 import Partners from "../components/Partners.jsx";
 import HeroStats from "../components/HeroStats.jsx";
 import HomeFaq from "../components/HomeFaq.jsx";
+import OurWork from "../components/OurWork.jsx";
 import ServicesList from "../components/ServicesList.jsx";
+import Guarantee from "../components/Guarantee.jsx";
 
 export default function Home() {
   usePageTitle("");
@@ -55,9 +57,13 @@ export default function Home() {
 
       <Partners />
 
+      <OurWork />
+
       <AboutSection />
 
       <Testimonials />
+
+      <Guarantee />
 
       <GetInTouch />
 

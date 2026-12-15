@@ -27,9 +27,6 @@ export default function Layout() {
           <NavLink to="/services/property-management" className="nav-link">
             Property management
           </NavLink>
-          <a className="nav-link phone" href={`tel:${business.phone}`}>
-            {business.phoneDisplay}
-          </a>
           <Link className="btn small" to="/contact">
             Get a quote
           </Link>
@@ -39,6 +36,14 @@ export default function Layout() {
       <main>
         <Outlet />
       </main>
+
+      {/* Floating call button, fixed to the bottom corner on every page */}
+      <a className="call-fab" href={`tel:${business.phone}`} aria-label={`Call us on ${business.phone}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z" />
+        </svg>
+        <span>Call us</span>
+      </a>
 
       <footer className="site-footer">
         <div className="bleed footer-grid">
